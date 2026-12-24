@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BLE Guest Access",
+        "description": "Lets guests control chosen functions over Bluetooth, without Wi-Fi or a Home Assistant account. Nothing is available until you add it."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shared functions and live status",
+        "description": "Every client may use these, whatever its profile. You choose the allowed actions in the next steps.",
+        "data": {
+          "entities": "Devices and states",
+          "broadcast": "Send states without a connection"
+        },
+        "data_description": {
+          "broadcast": "The app then keeps showing the current states after its connection has ended. This needs the guest_status addition on at least one ESPHome proxy. Every device can read only its own states, but anyone nearby can notice that something has changed."
+        }
+      },
+      "function": {
+        "title": "{name} ({number} of {total})",
+        "description": "What may clients do with {entity_id}? Without any action, they only see its state.",
+        "data": {
+          "actions": "Allowed actions",
+          "min": "Lowest temperature",
+          "max": "Highest temperature",
+          "confirm": "I understand that this affects the security of the house. Bluetooth can be relayed from outside."
+        }
+      }
+    },
+    "error": {
+      "not_confirmed": "Confirm this, or go back and remove the device.",
+      "max_below_min": "Must not be below the lowest temperature."
+    }
+  },
+  "config_subentries": {
+    "profile": {
+      "initiate_flow": { "user": "Add profile", "reconfigure": "Edit profile" },
+      "entry_type": "Profile",
+      "step": {
+        "user": {
+          "title": "New profile",
+          "description": "Clients with this profile may use these functions in addition to the shared ones.",
+          "data": {
+            "name": "Name",
+            "copy_from": "Copy functions from",
+            "entities": "Devices and states"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit profile",
+          "description": "Changes apply at once to all clients with this profile.",
+          "data": { "name": "Name", "entities": "Devices and states" }
+        },
+        "function": {
+          "title": "{name} ({number} of {total})",
+          "description": "What may clients do with {entity_id}? Without any action, they only see its state.",
+          "data": {
+            "actions": "Allowed actions",
+            "min": "Lowest temperature",
+            "max": "Highest temperature",
+            "confirm": "I understand that this affects the security of the house. Bluetooth can be relayed from outside."
+          }
+        }
+      },
+      "error": {
+        "not_confirmed": "Confirm this, or go back and remove the device.",
+        "max_below_min": "Must not be below the lowest temperature."
+      }
+    },
+    "client": {
+      "initiate_flow": { "user": "Invite client", "reconfigure": "Edit client" },
+      "entry_type": "Client",
+      "step": {
+        "user": {
+          "title": "Invite client",
+          "description": "One client is one phone or tablet. To revoke it later, delete it.",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "expiry_mode": "Access ends",
+            "expiry_amount": "Number of hours or days",
+            "expiry_until": "Date and time"
+          },
+          "data_description": {
+            "profile": "Without a profile, the client may only use the shared functions.",
+            "expiry_amount": "Counted from the moment the client scans the QR code."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit client",
+          "menu_options": {
+            "edit": "Change name, profile or expiry, or pause",
+            "new_invitation": "Create a new QR code"
+          }
+        },
+        "edit": {
+          "title": "Edit client",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "expiry_mode": "Access ends",
+            "expiry_amount": "Number of hours or days",
+            "expiry_until": "Date and time",
+            "paused": "Paused"
+          },
+          "data_description": {
+            "expiry_amount": "A changed number counts from now.",
+            "paused": "Blocks the client until you turn this off again."
+          }
+        },
+        "new_invitation": {
+          "title": "New QR code",
+          "description": "The device that uses this client now loses access immediately."
+        },
+        "invitation": {
+          "title": "Scan with the guest app",
+          "description": "The code works once, within 24 hours, and cannot be shown again. Whoever scans it first gets access."
+        }
+      },
+      "error": {
+        "amount_required": "Enter a number.",
+        "until_required": "Enter a date and time.",
+        "until_in_past": "Must be in the future."
+      },
+      "abort": { "invited": "The client has been invited." }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "active": "Active",
+          "expired": "Expired",
+          "invitation_expired": "Invitation expired",
+          "invited": "Invited",
+          "paused": "Paused",
+          "unconfirmed": "Blocked after a restore"
+        }
+      },
+      "expires": { "name": "Access ends" },
+      "last_used": { "name": "Last used" }
+    }
+  },
+  "issues": {
+    "restored": {
+      "title": "Guest access is blocked after a restore",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Confirm the clients",
+            "description": "The access settings differ from the last ones known here, probably because a backup was restored. Clients that you had revoked may be back, so nobody has access at the moment.\n\nCheck this list. If a client should not have access, close this dialog and delete the client on the integration page first. Also check the shared functions, profiles and expiry times.\n\n{clients}\n\nSubmit to give all listed clients access again."
+          }
+        },
+        "abort": {
+          "not_loaded": "The integration is not running. Reload it and try again."
+        }
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "activate": "Activate",
+        "brightness": "Dim",
+        "close": "Close",
+        "lock": "Lock",
+        "off": "Turn off",
+        "on": "Turn on",
+        "open": "Open",
+        "run": "Run",
+        "select": "Choose an option",
+        "stop": "Stop",
+        "temperature": "Set the temperature",
+        "unlock": "Unlock"
+      }
+    },
+    "expiry_mode": {
+      "options": {
+        "days": "After a number of days",
+        "hours": "After a number of hours",
+        "never": "Never",
+        "until": "At a fixed date and time"
+      }
+    }
+  }
+}

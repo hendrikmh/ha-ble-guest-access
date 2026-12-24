@@ -1,0 +1,74 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    # HACS cannot read private repositories.
+    if: ${{ !github.event.repository.private }}
+    steps:
+      - uses: hacs/action@22.5.0
+        with:
+          category: integration
+          comment: false
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Home Assistant 2026.9.0, the oldest supported release
+          - harness: "==0.13.363"
+          - harness: ""
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install "pytest-homeassistant-custom-component${{ matrix.harness }}" noiseprotocol
+      - run: python tests/requirements.py > /tmp/bluetooth.txt && pip install -r /tmp/bluetooth.txt
+      - run: pytest
+
+  esphome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install esphome
+      - name: Compile a proxy with the package from this commit
+        run: |
+          git config --global url."file://$GITHUB_WORKSPACE".insteadOf "https://github.com/$GITHUB_REPOSITORY.git"
+          git checkout -B main
+          cat > /tmp/proxy.yaml <<EOF
+          esphome:
+            name: proxy
+          esp32:
+            variant: esp32
+            framework:
+              type: esp-idf
+          wifi:
+            ssid: test
+            password: testtest
+          packages:
+            guest_access: github://$GITHUB_REPOSITORY/esphome/guest-access.yaml
+          EOF
+          esphome compile /tmp/proxy.yaml

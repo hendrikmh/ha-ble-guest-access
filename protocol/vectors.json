@@ -1,0 +1,75 @@
+{
+  "protocol": "Noise_XK_25519_ChaChaPoly_SHA256",
+  "prologue": "ble-guest-access/1",
+  "house_static_private": "1111111111111111111111111111111111111111111111111111111111111111",
+  "house_static_public": "7b4e909bbe7ffe44c465a220037d608ee35897d31ef972f07f74892cb0f73f13",
+  "house_ephemeral_private": "2222222222222222222222222222222222222222222222222222222222222222",
+  "phone_static_private": "3333333333333333333333333333333333333333333333333333333333333333",
+  "phone_ephemeral_private": "4444444444444444444444444444444444444444444444444444444444444444",
+  "handshake": [
+    {
+      "from": "phone",
+      "payload": "",
+      "message": "ff2ee45601ec1b67310c7790404585ae697331eee1c1f8cf2419731c1fff3e6b7d54c5cb71b349b3813df4ec45895d0e"
+    },
+    {
+      "from": "house",
+      "payload": "",
+      "message": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f204885a337d58da5e413e4242dfe2bc91f"
+    },
+    {
+      "from": "phone",
+      "payload": "7b2276223a317d",
+      "message": "7b2949896b4617d59fb180a2ad19d031ad89654d5be2292ff4c0139fd97c2c9b9e331c8ba27ccb3be9665fa6667ef4697cf2d47a4c8d3f0e9a7f0e5138d9e8c43e2f180ff740b4"
+    }
+  ],
+  "transport": [
+    {
+      "from": "phone",
+      "plaintext": "636f6d6d616e642031",
+      "ciphertext": "ebe912db5a06ddd396b3b27df184be1f158ec4141a11445ae4"
+    },
+    {
+      "from": "house",
+      "plaintext": "726573756c742031",
+      "ciphertext": "463ce37ef0c7aadd590aaf875840460bda0a0e9eb4162850"
+    },
+    {
+      "from": "phone",
+      "plaintext": "636f6d6d616e642032",
+      "ciphertext": "60daf3d27db0574553e96b3c13a8dc11da0d995310fc20b774"
+    },
+    {
+      "from": "house",
+      "plaintext": "726573756c742032",
+      "ciphertext": "32c263091221222e4b96f0b4d919ecae82282b7a92e6447e"
+    }
+  ],
+  "broadcast": {
+    "message": {
+      "t": "broadcast",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "fields": [
+        {"id": "a1", "key": "state", "values": ["unavailable", "off", "on"]},
+        {"id": "a1", "key": "value", "min": 1, "step": 1, "count": 100},
+        {"id": "b2", "key": "state", "values": ["unavailable", "off", "heat"]},
+        {"id": "b2", "key": "value", "min": 5, "step": 0.5, "count": 51},
+        {"id": "b2", "key": "current", "min": -10, "step": 0.1, "count": 601},
+        {"id": "c3", "key": "state", "min": -50, "step": 0.1, "count": 1501},
+        {"id": "d4", "key": "state", "values": ["unavailable", "open", "opening", "closed", "closing"]}
+      ]
+    },
+    "counter": 258,
+    "states": "00005ae287d490",
+    "packet": "0102e02cf726006bb23d707ca8",
+    "values": [
+      {"id": "a1", "key": "state", "value": "on"},
+      {"id": "a1", "key": "value", "value": 42},
+      {"id": "b2", "key": "state", "value": "heat"},
+      {"id": "b2", "key": "value", "value": 21.5},
+      {"id": "b2", "key": "current", "value": 20.3},
+      {"id": "c3", "key": "state", "value": -3.7},
+      {"id": "d4", "key": "state", "value": null}
+    ]
+  }
+}

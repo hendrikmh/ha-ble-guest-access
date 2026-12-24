@@ -1,0 +1,31 @@
+# Makes an ESP32 a Bluetooth proxy for BLE Guest Access. Include it like this:
+#
+#   packages:
+#     guest_access: github://hendrikmh/ha-ble-guest-access/esphome/guest-access.yaml
+#
+# Your own settings win over the ones below.
+esphome:
+  min_version: 2026.12.0
+
+external_components:
+  - source: github://hendrikmh/ha-ble-guest-access
+    components: [guest_status]
+
+esp32_ble_tracker:
+
+bluetooth_proxy:
+  active: true
+
+# Live states without a connection. Nothing is sent until you turn them on in
+# the settings of the integration in Home Assistant.
+guest_status:
+  id: guest_status_broadcast
+
+api:
+  actions:
+    # Home Assistant finds the proxy by the name of this action.
+    - action: guest_status
+      variables:
+        packets: string[]
+      then:
+        - lambda: id(guest_status_broadcast).set_packets(packets);
