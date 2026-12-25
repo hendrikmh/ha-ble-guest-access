@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Guest Access</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="allow">Allow</string>
+    <string name="try_again">Try again</string>
+    <string name="open_settings">Open settings</string>
+    <string name="unknown">Unknown</string>
+
+    <!-- Start and access -->
+    <string name="welcome">Welcome</string>
+    <string name="welcome_detail">Ask your host for a QR code to control the house.</string>
+    <string name="scan">Scan QR code</string>
+    <string name="scan_new">Scan new QR code</string>
+    <string name="scan_title">Scan the QR code</string>
+    <string name="try_demo">Try the demo</string>
+    <string name="leave_demo">Leave demo</string>
+    <string name="demo_note">This is a demo. It does not control real devices.</string>
+    <string name="ask_for_new_code">Ask your host for a new QR code.</string>
+    <string name="lost_access">Your access has ended.</string>
+    <string name="lost_invitation">This invitation has expired or was already used.</string>
+    <string name="remove_access">Remove access</string>
+    <string name="remove_question">Remove access from this device?</string>
+    <string name="remove_detail">You will need a new QR code to use it again.</string>
+
+    <!-- Camera -->
+    <string name="camera_denied">Camera access is off</string>
+    <string name="camera_denied_detail">Allow the camera in the settings to scan the QR code.</string>
+    <string name="camera_not_opened">The camera could not be opened.</string>
+    <string name="camera_in_use">The camera is in use by another app.</string>
+    <string name="camera_paused">The camera is turned off on this device.</string>
+    <string name="camera_stopped">The camera stopped working. Close the scanner and try again.</string>
+
+    <!-- Bluetooth -->
+    <string name="bluetooth_not_ready">Bluetooth is not ready</string>
+    <string name="bluetooth_off">Turn on Bluetooth.</string>
+    <string name="turn_on">Turn on Bluetooth</string>
+    <string name="bluetooth_not_allowed">Allow the app to use nearby devices. It connects to the house and receives its status, so that you can control it without Wi-Fi.</string>
+    <string name="bluetooth_denied">Nearby devices are not allowed</string>
+    <string name="bluetooth_denied_detail">Allow “Nearby devices” for this app in the settings to connect to the house.</string>
+    <string name="bluetooth_not_supported">This device does not support Bluetooth.</string>
+    <string name="bluetooth_cannot_advertise">The Bluetooth of this device does not let the house connect to it. The app does not work here.</string>
+    <string name="bluetooth_failed">Bluetooth could not be started (code %1$d). Turn it off and on, then try again.</string>
+
+    <!-- Connection -->
+    <string name="connect">Connect</string>
+    <string name="reconnect">Reconnect</string>
+    <string name="reconnecting">Reconnecting</string>
+    <string name="not_connected">Not connected</string>
+    <string name="stopped_idle">Disconnected to save power.</string>
+    <string name="stopped_expired">Your access has expired.</string>
+    <string name="stopped_paused">Your access is paused.</string>
+    <string name="stopped_other">The house ended the connection.</string>
+    <string name="stopped_insecure">The connection could not be secured.</string>
+    <string name="stage_searching">Searching for the house</string>
+    <string name="stage_proxy_found">Proxy found</string>
+    <string name="stage_negotiating">Negotiating secure access</string>
+    <string name="stage_connected">Connected</string>
+    <string name="stage_done">Done</string>
+    <string name="stage_in_progress">In progress</string>
+    <string name="stage_not_started">Not started</string>
+    <string name="connecting_note">This works only at the house, with Bluetooth turned on.</string>
+    <string name="connecting_demo">This is a demo. It does not use Bluetooth.</string>
+
+    <!-- Functions -->
+    <string name="more">More</string>
+    <string name="other_area">Other</string>
+    <string name="no_functions">Nothing to control yet</string>
+    <string name="no_functions_detail">Your host has not added any functions.</string>
+    <string name="states_old">Not connected. The states may be out of date.</string>
+    <string name="states_live">The states are up to date.</string>
+    <string name="states_partly_live">The states are up to date, except the dimmed ones.</string>
+    <string name="location_permission_note">To keep the states up to date without a connection, this version of Android needs your permission to use the location. The app does not determine where you are.</string>
+    <string name="location_off_note">To keep the states up to date without a connection, this version of Android needs the location to be turned on. The app does not determine where you are.</string>
+    <string name="location_denied">Location access is off</string>
+    <string name="location_denied_detail">Allow the location for this app in the settings to keep the states up to date without a connection.</string>
+    <string name="weak_connection">Weak connection. Another spot in the room may work better.</string>
+    <string name="bluetooth_signal">Bluetooth signal</string>
+    <string name="signal_good">Good</string>
+    <string name="signal_fair">Fair</string>
+    <string name="signal_weak">Weak</string>
+    <string name="signal_value">%1$s (%2$d dBm)</string>
+    <string name="access_until">Access until</string>
+    <string name="not_available">Not available</string>
+    <string name="choose">Choose</string>
+    <string name="brightness_of">Brightness, %1$s</string>
+    <string name="lower">Lower, %1$s</string>
+    <string name="raise">Raise, %1$s</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+    <string name="stop">Stop</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="lock">Lock</string>
+    <string name="unlock">Unlock</string>
+    <string name="start">Start</string>
+
+    <!-- Errors -->
+    <string name="error_house_not_found">The house was not found. Move closer and try again.</string>
+    <string name="error_not_an_invitation">This is not an invitation from Home Assistant.</string>
+    <string name="error_key_not_saved">The key could not be saved.</string>
+    <string name="error_demo_with_access">Remove your access first to open the demo.</string>
+    <string name="error_not_allowed">You do not have access to this.</string>
+    <string name="error_invalid_value">This value is not allowed.</string>
+    <string name="error_unavailable">The device is not available.</string>
+    <string name="error_timeout">The house did not answer.</string>
+    <string name="error_failed">The device did not respond.</string>
+    <string name="error_connection_lost">The connection was lost. Check whether your last change worked.</string>
+
+    <!-- About -->
+    <string name="about">About and privacy</string>
+    <string name="about_title">About</string>
+    <string name="about_app">Guest Access lets you control the lights, heating and other devices that your host has shared with you. It works over Bluetooth at the house, without Wi-Fi or an account.</string>
+    <string name="version">Version</string>
+    <string name="privacy_title">Your privacy</string>
+    <string name="privacy_developer">The developer of this app receives no data. There are no ads and no tracking.</string>
+    <string name="privacy_house">The house receives the model of your device (such as Google Pixel 9), a key that identifies it and the commands you send. It also measures the strength of the Bluetooth signal.</string>
+    <string name="privacy_broadcasts">Between connections, the app can receive the status of your devices from the house over Bluetooth, encrypted. It ignores and does not store what other devices nearby send.</string>
+    <string name="privacy_location">On this version of Android, receiving the status needs the permission to use the location. The app does not determine where you are, and works without this permission.</string>
+    <string name="privacy_host">The host’s Home Assistant system stores your access and records your commands. Ask your host to delete them.</string>
+    <string name="privacy_camera">The camera is used only to scan the QR code. No pictures are stored. The key stays on this device; “Remove access” deletes it.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="licences_title">Open source</string>
+    <string name="licences">This app is free software under the GNU General Public License 3.0. It contains AndroidX, Kotlin, ZXing and Material Symbols (Apache License 2.0) and Bouncy Castle (MIT License, © The Legion of the Bouncy Castle Inc.).</string>
+</resources>

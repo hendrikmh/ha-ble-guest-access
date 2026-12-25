@@ -1,6 +1,6 @@
 # BLE Guest Access for Home Assistant
 
-Guests control the Home Assistant functions you choose from their iPhone or iPad over Bluetooth. They need no Wi-Fi, no Home Assistant account and no internet connection.
+Guests control the Home Assistant functions you choose from their iPhone, iPad, Android phone or Fire tablet over Bluetooth. They need no Wi-Fi, no Home Assistant account and no internet connection.
 
 > [!WARNING]
 > This is a beta, and nobody has audited its security. Read the [known limits](#known-limits) before you share a lock, door or gate.
@@ -18,7 +18,9 @@ The guest's phone acts as a Bluetooth peripheral. Home Assistant finds it throug
 - Home Assistant 2026.9 or later
 - At least one [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) with active connections, within reach of the guests. Shelly devices do not work, because they cannot make active connections.
 - ESPHome 2026.12 or later, if you use the package for the proxies (see below)
-- An iPhone or iPad with iOS 17 or later. The app is not in the App Store; you build it yourself with Xcode (see below).
+- One of these devices for each guest. The apps are not in an app store yet; you build them yourself (see below).
+  - An iPhone or iPad with iOS 17 or later
+  - A phone or tablet with Android 8 or later, including Fire tablets with Fire OS 7 or later. The Android app is new and has not been tested over real Bluetooth yet. Its Bluetooth must be able to advertise, which some cheap devices cannot; the app then says so.
 
 ## Install the integration
 
@@ -45,9 +47,20 @@ A proxy with this package cannot also use `esp32_ble_server`, `esp32_improv` or 
 
 ## Install the app
 
+### iPhone and iPad
+
 1. Open `ios/GuestAccess/GuestAccess.xcodeproj` in Xcode.
 2. Under **Signing & Capabilities**, choose your team and, if Xcode asks for it, another bundle identifier.
 3. Run the app on the phone. With a free Apple account it works for 7 days, then you have to install it again.
+
+### Android and Fire tablets
+
+1. Open the folder `android` in Android Studio.
+2. Connect the device with USB debugging turned on, and run the app.
+
+Or build it on the command line with `./gradlew assembleDebug` in that folder, and install `app/build/outputs/apk/debug/app-debug.apk`.
+
+Up to Android 11 (and on Fire OS 7 and 8), Android asks for the location permission before an app may receive the [live states](#live-states-without-a-connection-experimental). The app works without it, but then only shows current states during a connection.
 
 ## Set up
 
@@ -90,7 +103,8 @@ It cannot notice an old copy of the whole system, such as a snapshot of a virtua
 
 - `custom_components/ble_guest_access/`: the integration
 - `tests/`: its tests, against a simulated phone
-- `ios/GuestAccess/`: the app
+- `ios/GuestAccess/`: the app for iPhone and iPad
+- `android/`: the app for Android and Fire OS
 - `esphome/`: the package and the component for the proxies
 - `protocol/`: the [over-the-air protocol](protocol/PROTOCOL.md) and test vectors, for other apps
 
@@ -103,10 +117,10 @@ pip install -r /tmp/bluetooth.txt
 pytest
 ```
 
-The app's checks are described in the first lines of `ios/GuestAccess/Checks/main.swift`.
+The iPhone app's checks are described in the first lines of `ios/GuestAccess/Checks/main.swift`. The Android app's tests run with `./gradlew testDebugUnitTest` in `android/`.
 
 ## Licence
 
 [GPL-3.0](LICENSE). For the iPhone app in `ios/`, an [additional permission](ios/LICENSE-APP-STORE-EXCEPTION.md) allows distribution through app stores.
 
-This project is not affiliated with or endorsed by Home Assistant, ESPHome or Apple.
+This project is not affiliated with or endorsed by Home Assistant, ESPHome, Apple, Google or Amazon.

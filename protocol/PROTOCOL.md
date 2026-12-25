@@ -1,6 +1,6 @@
 # BLE Guest Access: over-the-air protocol, version 1
 
-This is what an app must implement to talk to the Home Assistant integration `ble_guest_access`. The reference is the integration in `custom_components/ble_guest_access`. Status: works over the air with an iPhone. The `signal` message works too. Reconnecting works too, but has only been tried briefly over the air.
+This is what an app must implement to talk to the Home Assistant integration `ble_guest_access`. The reference is the integration in `custom_components/ble_guest_access`. Status: works over the air with an iPhone; the Android app has only been tested against a simulated house. The `signal` message works too. Reconnecting works too, but has only been tried briefly over the air.
 
 ## Roles
 
@@ -18,7 +18,7 @@ The feasibility test app uses different UUIDs (`7d3a0001…`), so both can be in
 
 1. Advertise the service UUID, connectable, while the app is in the foreground.
 2. Home Assistant connects and subscribes to **To house**. That subscription is the start signal.
-3. Send handshake message 1. Keep advertising during the connection if the platform allows it: proxies can only measure the signal strength of advertisements. If another central subscribes after the house has proved its identity, ignore it: send nothing to it and keep the current session.
+3. Send handshake message 1. Keep advertising during the connection if the platform allows it: proxies can only measure the signal strength of advertisements. If another central subscribes after the house has proved its identity, ignore it: send nothing to it and keep the current session. The Android app also stops advertising until the next connection, because the other central may be the house itself after Android has changed its Bluetooth address.
 4. When the central unsubscribes or disconnects, drop all session state. Then see "Reconnecting".
 
 Home Assistant waits 1 second before reconnecting to the same address, 2 seconds after a handshake that timed out, or 30 seconds after a protocol error, and then for a new advertisement.

@@ -46,6 +46,20 @@ jobs:
       - run: python tests/requirements.py > /tmp/bluetooth.txt && pip install -r /tmp/bluetooth.txt
       - run: pytest
 
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew testDebugUnitTest lintDebug assembleRelease
+
   esphome:
     runs-on: ubuntu-latest
     steps:
