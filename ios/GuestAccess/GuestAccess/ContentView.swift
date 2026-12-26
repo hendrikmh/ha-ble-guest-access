@@ -139,6 +139,18 @@ struct ContentView: View {
 
 private struct FunctionList: View {
     @EnvironmentObject private var house: HouseConnection
+    @State private var width: CGFloat = 0
+
+    /// On a wide iPad, a name and its switch would be too far apart.
+    private static let maximumWidth: CGFloat = 700
+
+    /// Centres the list; nil keeps the system's margins on narrow screens and on every
+    /// iPhone, where a margin would replace the space for the camera in landscape.
+    private var margin: CGFloat? {
+        guard UIDevice.current.userInterfaceIdiom == .pad, width > Self.maximumWidth + 40
+        else { return nil }
+        return (width - Self.maximumWidth) / 2
+    }
 
     /// The areas in the order in which the house sends them; others come last.
     private var areas: [(name: String, functions: [HouseFunction])] {
@@ -215,6 +227,8 @@ private struct FunctionList: View {
                 }
             }
         }
+        .contentMargins(.horizontal, margin, for: .scrollContent)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .overlay {
             if house.functions.isEmpty {
                 ContentUnavailableView(
