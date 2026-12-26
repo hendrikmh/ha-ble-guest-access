@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Guest Access</string>
+    <string name="app_name">BLE Guest Access</string>
+    <!-- Under the icon, where longer names are cut off. -->
+    <string name="launcher_name">Guest Access</string>
 
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
@@ -113,7 +115,7 @@
     <!-- About -->
     <string name="about">About and privacy</string>
     <string name="about_title">About</string>
-    <string name="about_app">Guest Access lets you control the lights, heating and other devices that your host has shared with you. It works over Bluetooth at the house, without Wi-Fi or an account.</string>
+    <string name="about_app">BLE Guest Access lets you control the lights, heating and other devices that your host has shared with you. It works over Bluetooth at the house, without Wi-Fi or an account.</string>
     <string name="version">Version</string>
     <string name="privacy_title">Your privacy</string>
     <string name="privacy_developer">The developer of this app receives no data. There are no ads and no tracking.</string>

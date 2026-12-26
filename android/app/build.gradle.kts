@@ -11,11 +11,14 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.bleguestaccess.app"
+        // Published builds set their own ID and build number as properties, for
+        // example in ~/.gradle/gradle.properties. They stay out of the repository.
+        applicationId = providers.gradleProperty("GUEST_ACCESS_APPLICATION_ID")
+            .getOrElse("dev.bleguestaccess.app")
         // Android 8. Fire OS 7 is Android 9, Fire OS 8 is Android 11.
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        versionCode = providers.gradleProperty("GUEST_ACCESS_VERSION_CODE").getOrElse("1").toInt()
         versionName = "1.0"
     }
 
