@@ -3,9 +3,9 @@ import SwiftUI
 /// Explains the app and what happens to the user's data. It must work without
 /// an internet connection, so the text is part of the app.
 struct AboutView: View {
-    /// The privacy policy on the web. App Review requires this link; set it
-    /// before the app is uploaded.
-    private static let privacyPolicy: URL? = nil
+    /// The privacy policy on the web. App Review requires this link.
+    private static let privacyPolicy = URL(
+        string: "https://github.com/hendrikmh/ha-ble-guest-access/blob/main/PRIVACY.md")!
 
     @Environment(\.dismiss) private var dismiss
 
@@ -32,9 +32,7 @@ struct AboutView: View {
                     Text(
                         "The camera is used only to scan the QR code. No pictures are stored. The key stays on this device; “Remove access” deletes it."
                     )
-                    if let url = Self.privacyPolicy {
-                        Link("Privacy policy", destination: url)
-                    }
+                    Link("Privacy policy", destination: Self.privacyPolicy)
                 }
             }
             .navigationTitle("About")
