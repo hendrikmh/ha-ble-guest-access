@@ -16,6 +16,7 @@ struct AboutView: View {
                     Text(
                         "Guest Access lets you control the lights, heating and other devices that your host has shared with you. It works over Bluetooth at the house, without Wi-Fi or an account."
                     )
+                    Text("This app is not affiliated with or endorsed by Home Assistant.")
                     LabeledContent("Version", value: version)
                 }
                 Section("Your privacy") {
