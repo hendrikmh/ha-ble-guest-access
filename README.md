@@ -18,7 +18,7 @@ The guest's phone acts as a Bluetooth peripheral. Home Assistant finds it throug
 - Home Assistant 2026.9 or later
 - At least one [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) with active connections, within reach of the guests. Shelly devices do not work, because they cannot make active connections.
 - ESPHome 2026.12 or later, if you use the package for the proxies (see below)
-- One of these devices for each guest. The apps are not in an app store yet (see below).
+- One of these devices for each guest:
   - An iPhone or iPad with iOS 17 or later
   - A phone or tablet with Android 8 or later, including Fire tablets with Fire OS 7 or later. The Android app is new and has not been tested over real Bluetooth yet. Its Bluetooth must be able to advertise, which some cheap devices cannot; the app then says so.
 
@@ -48,6 +48,10 @@ A proxy with this package cannot also use `esp32_ble_server`, `esp32_improv` or 
 ## Install the app
 
 ### iPhone and iPad
+
+Install [BLE Guest Access from the App Store](https://apps.apple.com/app/id6852211346). It is free.
+
+To build the app yourself:
 
 1. Open `ios/GuestAccess/GuestAccess.xcodeproj` in Xcode.
 2. Under **Signing & Capabilities**, choose your team and, if Xcode asks for it, another bundle identifier.
